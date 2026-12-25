@@ -1,0 +1,20 @@
+@font-face{font-family:Carrera;src:url(carrera.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{font:18px/1.6 system-ui,"Segoe UI",Roboto,"Noto Sans",sans-serif;color:#13234a;background:#fbf4e6}
+main,footer,.w{width:min(760px,100% - 40px);margin-inline:auto}
+header{background:#0b1a3c;color:#fff;padding:22px 0}
+header .w{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+header img{width:150px;height:auto;display:block}
+header a{color:#fff}
+main{padding:44px 0 60px}
+h1,h2{font-family:Carrera,system-ui,sans-serif;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,48px);margin-bottom:14px}
+h2{font-size:27px;margin:38px 0 8px}
+p,ul{margin-bottom:14px;max-width:66ch}
+ul{padding-left:22px}
+a{color:#1f5fd0}
+.f{width:100%;height:auto;border-radius:8px;margin:8px 0 24px}
+.b{display:inline-block;background:#f2741b;color:#1b0d02;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:4px}
+.b:hover{background:#ffc62e}
+footer{padding:22px 0 40px;border-top:1px solid #13234a33;font-size:16px}
+:focus-visible{outline:3px solid #f2741b;outline-offset:3px}
