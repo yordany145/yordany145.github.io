@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Borrar mi cuenta de Turbo Chaos</title>
+<meta name="description" content="Cómo borrar tu cuenta y tus datos de Turbo Chaos.">
+<link rel="icon" href="icono.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><div class="w"><a href="./"><img src="logo.webp" alt="Turbo Chaos" width="900" height="426"></a></div></header>
+<main>
+<h1>Borrar mi cuenta de Turbo Chaos</h1>
+<h2>Si tienes el juego</h2>
+<p>Abre <strong>Perfil → Cuenta → Borrar mi cuenta</strong>. Se borra en ese momento.</p>
+<h2>Si ya no lo tienes</h2>
+<p id="pasos">Inicia sesión con la cuenta de Google que usaste en el juego y envía la solicitud. Así comprobamos que la cuenta es tuya. Google solo nos da su número de identificación, no tu correo ni tu nombre.</p>
+<p><a id="boton" class="b" href="#">Iniciar con Google</a></p>
+<p id="nota"></p>
+<h2>Qué se borra</h2>
+<ul><li>El número de tu cuenta de Google y todo lo guardado con él: nombre de jugador, estadísticas, monedas, récords y progreso.</li><li>Se borra del servidor en un máximo de 7 días desde que llega la solicitud, y de las copias de seguridad en un máximo de 30 días.</li><li>Lo guardado en tu equipo se borra al desinstalar el juego.</li></ul>
+<p>Las denuncias del modo en línea no están unidas a tu cuenta y se borran solas a los 90 días. Más detalles en la <a href="privacidad.html">política de privacidad</a>.</p>
+<h2>¿Dudas?</h2>
+<p><a href="mailto:yordanfernandezc@gmail.com">yordanfernandezc@gmail.com</a></p>
+<script>
+// Inicio con Google sin bibliotecas ajenas: vuelve a esta página con un comprobante firmado que solo lleva el número de la cuenta.
+var CLIENTE="672584777722-bq8off8l214pbbnpafp4g67o7q94c8tg.apps.googleusercontent.com", correo="yordanfernandezc@gmail.com", b=document.getElementById("boton"), n=document.getElementById("nota");
+var q=new URLSearchParams(location.hash.slice(1)), t=q.get("id_token"), dato={};
+try { dato=JSON.parse(atob(t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))); } catch(e) {}
+history.replaceState(null,"",location.pathname);
+if (t && dato.sub && dato.nonce===sessionStorage.getItem("n")) {
+  var texto="Quiero borrar mi cuenta de Turbo Chaos y sus datos.\n\nComprobante (no lo cambies):\n"+t;
+  b.textContent="Enviar la solicitud"; b.href="mailto:"+correo+"?subject="+encodeURIComponent("Borrar mi cuenta de Turbo Chaos")+"&body="+encodeURIComponent(texto);
+  document.getElementById("pasos").textContent="Listo. Pulsa el botón: se abre tu correo con el mensaje ya escrito, solo falta enviarlo.";
+  n.textContent="Si no se abre tu correo, copia este mensaje y envíalo a "+correo+":";
+  var c=document.createElement("textarea"); c.readOnly=true; c.rows=6; c.style.width="100%"; c.value=texto; n.after(c);
+} else {
+  if (q.get("error")) n.textContent="No se completó el inicio de sesión. Puedes intentarlo otra vez.";
+  b.onclick=function(e) {
+    e.preventDefault(); var r=new Uint8Array(16); crypto.getRandomValues(r);
+    var v=Array.from(r,function(x){return x.toString(16).padStart(2,"0")}).join(""); sessionStorage.setItem("n",v);
+    location.href="https://accounts.google.com/o/oauth2/v2/auth?"+new URLSearchParams({client_id:CLIENTE,redirect_uri:location.origin+location.pathname,response_type:"id_token",scope:"openid",nonce:v,prompt:"select_account"});
+  };
+}
+</script>
+</main>
+<footer><a href="./">Turbo Chaos</a> · <a href="privacidad.html">Política de privacidad</a> · <a href="condiciones.html">Condiciones de uso</a> · <a href="borrar-cuenta.html">Borrar mi cuenta</a> · <a href="mailto:yordanfernandezc@gmail.com">Contacto</a></footer>
+</body>
+</html>
